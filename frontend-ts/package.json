@@ -1,0 +1,8 @@
+{
+  "name": "frontend-ts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo \"Building front-end assets placeholder\" && mkdir -p build",
+    "test": "echo \"No tests defined\""
+  }
