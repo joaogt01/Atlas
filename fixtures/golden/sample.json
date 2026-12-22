@@ -1,0 +1,29 @@
+{
+  "description": "Sample golden fixture",
+  "engineVersion": "0.1.0",
+  "inputs": {
+    "financing": {
+      "amount": 100000,
+      "rate": 0.05,
+      "termMonths": 360,
+      "system": "SAC",
+      "insurance": "MIP",
+      "fee": 200
+    }
+  },
+  "expectedOutputs": {
+    "parcelas": 360,
+    "amortizationSchedule": [
+      {
+        "parcelNumber": 1,
+        "principal": 99.99,
+        "interest": 0.01,
+        "total": 100.00
+      }
+    ],
+    "finalSummary": {
+      "totalInterest": 1200.00,
+      "totalPrincipal": 100000.00
+    }
+  }
+}

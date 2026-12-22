@@ -3,11 +3,14 @@ package com.atlas;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
+/**
+ * Testes da aplicação Spring Boot.
+ */
 @SpringBootTest
-class AtlasApplicationTests {
+class TestesAplicacaoAtlas {
 
-	@Test
-	void contextLoads() {
-	}
+    @Test
+    void contextoCarrega() {
+    }
 
 }
