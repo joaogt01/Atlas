@@ -4,5 +4,7 @@
   "private": true,
   "scripts": {
     "build": "echo \"Building front-end assets placeholder\" && mkdir -p build",
+    "lint": "echo \"No lint configured\"",
     "test": "echo \"No tests defined\""
   }
+}
