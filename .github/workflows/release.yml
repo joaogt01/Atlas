@@ -13,20 +13,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
           cache: 'maven'
 
       - name: Build backend JAR
-        working-directory: ./backend
         run: ./mvnw -B clean package -DskipTests
 
       - name: Build Docker images
         run: |
-          docker build -t ghcr.io/${{ github.repository }}:backend-${{ github.ref_name }} ./backend
+          docker build -f backend/Dockerfile -t ghcr.io/${{ github.repository }}:backend-${{ github.ref_name }} .
           docker build -t ghcr.io/${{ github.repository }}:frontend-${{ github.ref_name }} ./frontend-ts
 
       - name: Log in to GitHub Container Registry
