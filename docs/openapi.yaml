@@ -1,0 +1,132 @@
+openapi: 3.1.0
+info:
+  title: Atlas API
+  version: 0.1.0
+  description: Contrato HTTP da aplicação de financiamento imobiliário.
+servers:
+  - url: /
+paths:
+  /health:
+    get:
+      operationId: consultarSaude
+      summary: Consulta a saúde do serviço
+      responses:
+        "200":
+          description: Serviço disponível
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /api/auth/login:
+    post:
+      operationId: loginDemonstrativo
+      summary: Login demonstrativo da Fase 0
+      description: >
+        Endpoint temporário do hello world. Não cria sessão nem persiste dados;
+        será substituído pela autenticação real na Fase 2.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Credenciais aceitas pelo login demonstrativo
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          description: Requisição inválida
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ValidationProblem"
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - service
+      properties:
+        status:
+          type: string
+          example: UP
+        service:
+          type: string
+          example: atlas
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: comprador@exemplo.com
+        password:
+          type: string
+          format: password
+          minLength: 1
+    LoginResponse:
+      type: object
+      required:
+        - authenticated
+        - user
+      properties:
+        authenticated:
+          type: boolean
+          example: true
+        user:
+          $ref: "#/components/schemas/DemoUser"
+    DemoUser:
+      type: object
+      required:
+        - name
+        - email
+      properties:
+        name:
+          type: string
+          example: Usuário de demonstração
+        email:
+          type: string
+          format: email
+    FieldProblem:
+      type: object
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+    ValidationProblem:
+      type: object
+      required:
+        - type
+        - title
+        - status
+        - detail
+        - code
+        - errors
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        code:
+          type: string
+          example: validation_error
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/FieldProblem"
