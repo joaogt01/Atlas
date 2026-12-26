@@ -23,8 +23,8 @@
 
     <modules>
         <module>backend/engine</module>
-        <module>backend/app</module>
         <module>backend/front</module>
+        <module>backend/app</module>
     </modules>
 
 </project>

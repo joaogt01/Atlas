@@ -1,19 +1,16 @@
-# Frontend Dockerfile (React build + Nginx)
+# Build estático alternativo do front-end (a imagem principal é a backend/Dockerfile).
 
-# Build stage with Node
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
 
-# Install dependencies
-COPY package*.json ./
-RUN npm ci --only=production
+COPY package.json package-lock.json ./
+COPY packages/shared/package.json ./packages/shared/package.json
+RUN npm ci
 
-# Copy source and build
 COPY . .
-RUN npm run build   # assumes `npm run build` outputs to /app/build
+RUN npm run build
 
-# Production stage with Nginx
 FROM nginx:stable-alpine
-COPY --from=builder /app/build /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
