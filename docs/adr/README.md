@@ -1,0 +1,25 @@
+# ADRs
+
+- 0001-estilo-arquitetural-monolito-modular.md: Aceito
+- 0002-stack-backend-java-spring-boot.md: Aceito
+- 0003-frontend-react-servido-pelo-spring-boot.md: Aceito
+- 0004-motor-de-calculo-duplo.md: Aceito
+- 0005-representacao-numerica-escala-fixa.md: Aceito
+- 0006-modelo-de-dados-fatos-e-eventos.md: Aceito
+- 0007-autenticacao-jwt-refresh-rotativo.md: Aceito
+- 0008-extensibilidade-por-banco.md: Aceito
+- 0009-estrategia-de-testes.md: Aceito
+- 0010-modelo-de-branches-e-versionamento.md: Aceito
+- 0011-deploy-e-rollback-automatico.md: Aceito
+- 0012-minimizacao-de-dados.md: Aceito
+- 0013-admin-minima.md: Aceito
+- 0014-solid-e-inversao-de-dep.md: Aceito
+- 0015-simplicidade-de-codigo.md: Aceito
+- 0016-versoes-java-spring-boot.md: Aceito
+- 0017-build-frontend-vite.md: Aceito
+- 0018-contrato-api-openapi.md: Aceito
+- 0019-tr-embutida-no-build.md: Aceito
+- 0020-numeros-bigint-numeric.md: Aceito
+- 0021-bank-rules-no-engine-java.md: Aceito
+- 0022-cors-admin-mesma-origem.md: Aceito
+- 0023-operacao-mvp-render-resend-deploy.md: Aceito
